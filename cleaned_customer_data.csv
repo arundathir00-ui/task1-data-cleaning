@@ -1,0 +1,11 @@
+import pandas as pd
+
+df = pd.read_csv('marketing_campaign.csv', sep='\t')
+df['Income'].fillna(df['Income'].median(), inplace=True)
+df.drop_duplicates(inplace=True)
+df['Dt_Customer'] = pd.to_datetime(df['Dt_Customer'], format='%d-%m-%Y')
+df.columns = df.columns.str.strip().str.lower().str.replace(' ', '_').str.replace('-', '_')
+df['education'] = df['education'].str.strip().str.title()
+df['marital_status'] = df['marital_status'].str.strip().str.title()
+
+df.to_csv('cleaned_customer_data.csv', index=False)
